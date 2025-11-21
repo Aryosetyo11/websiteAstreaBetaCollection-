@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Astrea Betta Collection — Home</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Additional styles for home page */
+    .rating-container {
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 30px;
+      margin: 20px 0;
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+    }
+    
+    .rating-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 30px;
+      align-items: center;
+    }
+    
+    .rating-box {
+      text-align: center;
+      padding: 20px;
+      background: rgba(255,169,58,0.1);
+      border-radius: 12px;
+      border: 1px solid rgba(255,169,58,0.3);
+    }
+    
+    .rating-box h1 {
+      font-size: 3rem;
+      margin: 0;
+      color: #ffa93a;
+    }
+    
+    .rating-box p {
+      font-size: 1.5rem;
+      margin: 10px 0;
+      color: #ffd700;
+    }
+    
+    .rating-note {
+      padding: 20px;
+    }
+    
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    
+    .service-card {
+      background: rgba(255,255,255,0.05);
+      padding: 25px 20px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.3s ease;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,169,58,0.3);
+    }
+    
+    .service-card h4 {
+      margin: 15px 0 10px;
+      color: #ffa93a;
+    }
+    
+    .about-flex {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    
+    .about-image img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+    
+    .social-box {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+    
+    .social-box a {
+      color: #ffa93a;
+      text-decoration: none;
+    }
+    
+    .social-box a:hover {
+      text-decoration: underline;
+    }
+    
+    @media (max-width: 768px) {
+      .rating-grid,
+      .about-flex {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .hero-image img {
+        width: 100%;
+        max-width: 400px;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body class="dark">
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="container nav-flex">
+    <div class="brand">
+      <img src="img/Astrea Beta Collection-fotor-2025111115499.png" class="logo" alt="Logo" />
+      <span>Astrea Betta Collection</span>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="produk.html">Produk</a>
+      <a href="cart.html" class="cart-btn">
+        🛒 <span id="cartCount">0</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container hero-inner">
+
+    <div class="hero-text">
+      <h1>Pakan Ikan Berkualitas Premium</h1>
+      <p>Nutrisi terbaik untuk ikan hias, predator, cupang, koi, dan lainnya. Dapatkan ikan yang sehat, aktif, dan berwarna cerah dengan pakan berkualitas dari kami.</p>
+      <a href="produk.html" class="btn btn-primary hero-cta">Lihat Katalog</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="img/macam macam pelet.jpg" alt="Ikan Hias">
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= PROMO ================= -->
+<section class="section promo-section">
+  <div class="container promo-box center-flex">
+    <h2>🔥 Promo Minggu Ini</h2>
+    <p>Dapatkan diskon hingga <strong>20%</strong> untuk produk pilihan! Limited stock.</p>
+    <a href="produk.html" class="btn btn-outline">Lihat Promo</a>
+  </div>
+</section>
+
+<!-- ================= PELAYANAN KAMI ================= -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Pelayanan Kami</h2>
+
+    <div class="service-grid">
+
+      <div class="service-card">
+        <div style="font-size: 2.5rem;">🐠</div>
+        <h4>Pakan Ikan Premium</h4>
+        <p>Pakan kualitas tinggi untuk warna lebih cerah & pertumbuhan cepat dengan formula khusus.</p>
+      </div>
+
+      <div class="service-card">
+        <div style="font-size: 2.5rem;">🚚</div>
+        <h4>Pengiriman Cepat</h4>
+        <p>Order di proses hari itu juga, dikemas dengan aman sampai tujuan seluruh Indonesia.</p>
+      </div>
+
+      <div class="service-card">
+        <div style="font-size: 2.5rem;">💬</div>
+        <h4>Konsultasi Ikan</h4>
+        <p>Bingung pilih pakan? Hubungi kami, tim ahli kami siap membantu memilih yang terbaik.</p>
+      </div>
+
+      <div class="service-card">
+        <div style="font-size: 2.5rem;">⭐</div>
+        <h4>Produk Terpercaya</h4>
+        <p>Digunakan oleh ratusan penghobi ikan hias dan peternak ikan profesional di Indonesia.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= RATING ================= -->
+<section class="section dark-section">
+  <div class="container">
+    <h2 class="section-title">Rating Customer</h2>
+
+    <div class="rating-container">
+      <div class="rating-grid">
+        <div class="rating-box">
+          <h1>4.9</h1>
+          <p>★★★★★</p>
+          <span style="color: #ccc; font-size: 14px;">+ 500 pelanggan puas</span>
+        </div>
+
+        <div class="rating-note">
+          <h3 style="color: #ffa93a; margin-top: 0;">Apa Kata Pelanggan Kami?</h3>
+          <p style="font-size: 16px; line-height: 1.6;">
+            Pelanggan menyukai kualitas pakan kami karena membuat ikan sehat, aktif, 
+            warnanya lebih cerah, dan pertumbuhan maksimal. Dengan bahan premium yang 
+            kami gunakan, ikan Anda akan tumbuh optimal dan tampil maksimal.
+          </p>
+          <div style="margin-top: 20px; padding: 15px; background: rgba(255,169,58,0.1); border-radius: 8px;">
+            <strong>📈 95% Pelanggan Repeat Order</strong>
+            <p style="margin: 5px 0 0 0; font-size: 14px; color: #ccc;">Tingkat kepuasan yang konsisten</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Tentang Kami</h2>
+
+    <div class="about-flex">
+
+      <div class="about-text">
+        <p style="font-size: 16px; line-height: 1.7;">
+          <strong>Astrea Betta Collection</strong> adalah toko pakan ikan terpercaya yang menyediakan
+          pakan premium untuk berbagai jenis ikan hias dan predator. Dengan pengalaman 
+          bertahun-tahun di industri perikanan, kami memahami kebutuhan ikan Anda.
+        </p>
+        <p style="font-size: 16px; line-height: 1.7;">
+          Kami selalu mengutamakan kualitas, pelayanan terbaik, dan kepuasan pelanggan 
+          dengan produk yang telah teruji dan terbukti hasilnya.
+        </p>
+
+        <div class="social-box">
+          <h4 style="margin-top: 0; color: #ffa93a;">📞 Hubungi Kami:</h4>
+          
+          <div style="display: grid; gap: 10px;">
+            <div>
+              <strong>WhatsApp:</strong>  
+              <a href="https://wa.me/6289653250333" target="_blank" style="margin-left: 10px;">+62 896 5325 0333</a>
+            </div>
+            
+            <div>
+              <strong>Instagram:</strong>  
+              <a href="https://instagram.com/@_secretlifeofyo" target="_blank" style="margin-left: 10px;">@_secretlifeofyo</a>
+            </div>
+            
+            <div>
+              <strong>TikTok:</strong>  
+              <a href="#" target="_blank" style="margin-left: 10px;">@Capoenk Gaming</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-image">
+        <img src="img/profil.jpg" alt="Owner Astrea Betta Collection">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container center-flex">
+    © 2025 Astrea Betta Collection — All Rights Reserved.
+  </div>
+</footer>
+
+<script src="cart.js"></script>
+
+</body>
+</html>

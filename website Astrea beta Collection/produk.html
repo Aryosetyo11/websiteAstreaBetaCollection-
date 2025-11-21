@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Katalog — Astrea Betta Collection</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dark">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container nav-flex">
+      <div class="brand">
+        <img src="img/Astrea Beta Collection-fotor-2025111115499.png" class="logo" alt="Logo" />
+        <span>Astrea Betta Collection</span>
+      </div>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="produk.html" class="active">Produk</a>
+        <a href="cart.html" class="cart-btn">
+          🛒 <span id="cartBadge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- KATALOG HERO -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Katalog Produk</h2>
+      <p class="lead muted">Jelajahi koleksi lengkap pakan ikan berkualitas tinggi yang telah teruji dan dipercaya oleh penghobi ikan seluruh Indonesia</p>
+    </div>
+  </section>
+
+  <!-- GRID PRODUK -->
+  <main class="container">
+    <div id="productGrid" class="product-grid"></div>
+  </main>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta">
+        <h3>Butuh rekomendasi pakan?</h3>
+        <p class="muted">Chat WA kami untuk rekomendasi sesuai jenis ikan & umur.</p>
+        <a class="btn btn-primary big" href="https://wa.me/6289653250333" target="_blank">Hubungi Admin</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      © <span id="year"></span> Astrea Betta Collection
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <div id="flyImgContainer" class="fly-img-container"></div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- PRODUCTS DATA -->
+  <script>
+  const PRODUCTS = [
+  {
+    id: "p1",
+    name: "Pelet Ikan Naga Emas",
+    desc: "Pelet untuk ikan predator seperti arwana dan louhan.",
+    image: "img/Pelet Ikan Naga Emas.jpeg",
+    variants: [
+      { label: "100 g", price: 18000, stock: 50 },
+      { label: "200 g", price: 35000, stock: 30 },
+      { label: "500 g", price: 80000, stock: 10 }
+    ]
+  },
+  {
+    id: "p2",
+    name: "Pelet Warna Pelangi Tropis",
+    desc: "Pelet peningkat warna untuk ikan-ikan hias.",
+    image: "img/Pelet Warna Pelangi Tropis.jpeg",
+    variants: [
+      { label: "120 g", price: 22000, stock: 75 },
+      { label: "250 g", price: 40000, stock: 40 },
+      { label: "600 g", price: 100000, stock: 15 }
+    ]
+  },
+  {
+    id: "p3",
+    name: "Butiran Burayak Bayi Koi",
+    desc: "Makanan khusus untuk anakan ikan.",
+    image: "img/Butiran Burayak Bayi Koi.jpeg",
+    variants: [
+      { label: "80 g", price: 14000, stock: 100 },
+      { label: "180 g", price: 25000, stock: 55 },
+      { label: "450 g", price: 60000, stock: 20 }
+    ]
+  },
+  {
+    id: "p4",
+    name: "Pelet Dasar Karpet Alga",
+    desc: "Pelet yang tenggelam untuk ikan-ikan dasar.",
+    image: "img/Pelet Dasar Karpet Alga.jpeg",
+    variants: [
+      { label: "150 g", price: 16000, stock: 60 },
+      { label: "300 g", price: 28000, stock: 35 },
+      { label: "700 g", price: 70000, stock: 12 }
+    ]
+  },
+  {
+    id: "p5",
+    name: "Pelet Khusus Koki Gemuk",
+    desc: "Makanan untuk ikan mas koki agar cepat gemuk.",
+    image: "img/Pelet Khusus Koki Gemuk.jpeg",
+    variants: [
+      { label: "100 g", price: 20000, stock: 80 },
+      { label: "200 g", price: 38000, stock: 45 },
+      { label: "500 g", price: 85000, stock: 18 }
+    ]
+  },
+  {
+    id: "p6",
+    name: "Cacing Darah Merah Menyala",
+    desc: "Pakan favorit yang meningkatkan vitalitas.",
+    image: "img/Cacing Darah Merah Menyala.jpeg",
+    variants: [
+      { label: "50 g", price: 12000, stock: 40 },
+      { label: "100 g", price: 18000, stock: 25 },
+      { label: "250 g", price: 40000, stock: 8 }
+    ]
+  },
+  {
+    id: "p7",
+    name: "Artemia Udang Kaget",
+    desc: "Udang kecil untuk pakan burayak.",
+    image: "img/Artemia Udang Kaget.jpeg",
+    variants: [
+      { label: "100 g", price: 15000, stock: 55 },
+      { label: "200 g", price: 25000, stock: 30 },
+      { label: "500 g", price: 60000, stock: 10 }
+    ]
+  },
+  {
+    id: "p8",
+    name: "Daphnia Kutu Super",
+    desc: "Kutu air yang kaya nutrisi.",
+    image: "img/Daphnia Kutu Super.jpg",
+    variants: [
+      { label: "50 g", price: 10000, stock: 90 },
+      { label: "100 g", price: 16000, stock: 50 },
+      { label: "200 g", price: 28000, stock: 20 }
+    ]
+  },
+  {
+    id: "p9",
+    name: "Cacing Sutra Benang Emas",
+    desc: "Makanan hidup yang sangat disukai ikan.",
+    image: "img/Cacing Sutra Benang Emas.jpg",
+    variants: [
+      { label: "50 g", price: 14000, stock: 70 },
+      { label: "100 g", price: 22000, stock: 40 },
+      { label: "250 g", price: 45000, stock: 15 }
+    ]
+  },
+  {
+    id: "p10",
+    name: "Jentik Nyamuk Nyamuk Bohong",
+    desc: "Jentik yang baik untuk pakan ikan hias.",
+    image: "img/Jentik Nyamuk Nyamuk Bohong.jpg",
+    variants: [
+      { label: "60 g", price: 12000, stock: 65 },
+      { label: "120 g", price: 20000, stock: 35 },
+      { label: "300 g", price: 42000, stock: 10 }
+    ]
+  },
+  {
+    id: "p11",
+    name: "Mysis Shrimp Si Kecil Mungil",
+    desc: "Udang Mysis beku untuk pakan ikan air laut.",
+    image: "img/Mysis Shrimp Si Kecil Mungil.jpg",
+    variants: [
+      { label: "75 g", price: 18000, stock: 30 },
+      { label: "150 g", price: 33000, stock: 15 },
+      { label: "350 g", price: 70000, stock: 5 }
+    ]
+  },
+  {
+    id: "p12",
+    name: "Cumi Cincang Bintang Laut",
+    desc: "Pakan untuk ikan predator air laut.",
+    image: "img/Cumi Cincang Bintang Laut.jpeg",
+    variants: [
+      { label: "100 g", price: 25000, stock: 25 },
+      { label: "200 g", price: 45000, stock: 10 },
+      { label: "400 g", price: 90000, stock: 3 }
+    ]
+  },
+  {
+    id: "p13",
+    name: "Plankton Beku Laut Tenang",
+    desc: "Pakan untuk ikan-ikan kecil dan burayak.",
+    image: "img/Plankton Beku Laut Tenang.jpg",
+    variants: [
+      { label: "50 g", price: 13000, stock: 35 },
+      { label: "100 g", price: 21000, stock: 20 },
+      { label: "200 g", price: 38000, stock: 8 }
+    ]
+  },
+  {
+    id: "p14",
+    name: "Ulat Hongkong Jalur Sutra",
+    desc: "Makanan hidup untuk ikan arwana dan lohan.",
+    image: "img/Ulat Hongkong Jalur Sutra.jpg",
+    variants: [
+      { label: "40 g", price: 15000, stock: 50 },
+      { label: "80 g", price: 25000, stock: 25 },
+      { label: "150 g", price: 45000, stock: 10 }
+    ]
+  },
+  {
+    id: "p15",
+    name: "Hati Sapi Jantung Pahlawan",
+    desc: "Makanan kaya protein untuk ikan predator.",
+    image: "img/Hati Sapi Jantung Pahlawan.jpg",
+    variants: [
+      { label: "100 g", price: 17000, stock: 20 },
+      { label: "200 g", price: 28000, stock: 10 },
+      { label: "500 g", price: 65000, stock: 5 }
+    ]
+  },
+  {
+    id: "p16",
+    name: "Spirulina Kapsul Hijau",
+    desc: "Ganggang yang sangat baik untuk ikan herbivora.",
+    image: "img/Makanan Alami dan Vegan Untuk Herbivora Spirulina Kapsul Hijau.jpeg",
+    variants: [
+      { label: "150 g", price: 22000, stock: 85 },
+      { label: "300 g", price: 40000, stock: 45 },
+      { label: "600 g", price: 90000, stock: 20 }
+    ]
+  },
+  {
+    id: "p17",
+    name: "Alga Wafer Batu Lumut",
+    desc: "Pakan wafer khusus untuk pleco dan ikan pemakan alga.",
+    image: "img/Alga Wafer Batu Lumut.jpeg",
+    variants: [
+      { label: "200 g", price: 20000, stock: 60 },
+      { label: "400 g", price: 38000, stock: 30 },
+      { label: "800 g", price: 85000, stock: 10 }
+    ]
+  },
+  {
+    id: "p18",
+    name: "Nori Buku Rumput Laut",
+    desc: "Rumput laut kering untuk ikan herbivora air laut.",
+    image: "img/Nori Buku Rumput Laut.jpeg",
+    variants: [
+      { label: "50 g", price: 12000, stock: 45 },
+      { label: "100 g", price: 18000, stock: 25 },
+      { label: "200 g", price: 30000, stock: 10 }
+    ]
+  },
+  {
+    id: "p19",
+    name: "Potongan Sayur Salad Air",
+    desc: "Sayuran beku untuk ikan-ikan pemakan tumbuhan.",
+    image: "img/Potongan Sayur  Salad Air.jpg",
+    variants: [
+      { label: "100 g", price: 16000, stock: 50 },
+      { label: "200 g", price: 28000, stock: 25 },
+      { label: "400 g", price: 55000, stock: 8 }
+    ]
+  },
+  {
+    id: "p20",
+    name: "Pelet Daun Kangkung",
+    desc: "Pelet dengan campuran sayuran.",
+    image: "img/Pelet Daun Kangkung.jpeg",
+    variants: [
+      { label: "100 g", price: 18000, stock: 70 },
+      { label: "200 g", price: 30000, stock: 35 },
+      { label: "500 g", price: 70000, stock: 15 }
+    ]
+  },
+  {
+    id: "p21",
+    name: "Pelet Lover Boy",
+    desc: "Makanan yang meningkatkan birahi dan kesuburan ikan.",
+    image: "img/Pelet Lover Boy.jpg",
+    variants: [
+      { label: "90 g", price: 20000, stock: 55 },
+      { label: "180 g", price: 38000, stock: 30 },
+      { label: "400 g", price: 75000, stock: 10 }
+    ]
+  },
+  {
+    id: "p22",
+    name: "Pelet Ikan Jagoan Pucat",
+    desc: "Makanan untuk memulihkan warna ikan yang pudar.",
+    image: "img/Pelet Ikan Jagoan Pucat.jpeg",
+    variants: [
+      { label: "110 g", price: 21000, stock: 65 },
+      { label: "220 g", price: 38000, stock: 35 },
+      { label: "500 g", price: 80000, stock: 12 }
+    ]
+  },
+  {
+    id: "p23",
+    name: "Pelet Cichlid Sinar Tropis",
+    desc: "Makanan untuk ikan cichlid.",
+    image: "img/Pelet Cichlid Sinar Tropis.jpeg",
+    variants: [
+      { label: "120 g", price: 25000, stock: 70 },
+      { label: "250 g", price: 45000, stock: 40 },
+      { label: "600 g", price: 100000, stock: 15 }
+    ]
+  },
+  {
+    id: "p24",
+    name: "Cemilan Ikan Kue Ulang Tahun",
+    desc: "Cemilan untuk ikan yang dapat diberikan sesekali.",
+    image: "img/Cemilan Ikan Kue Ulang Tahun.jpeg",
+    variants: [
+      { label: "70 g", price: 13000, stock: 80 },
+      { label: "140 g", price: 22000, stock: 40 },
+      { label: "280 g", price: 45000, stock: 15 }
+    ]
+  },
+  {
+    id: "p25",
+    name: "Pelet Sarang Madu",
+    desc: "Pelet yang dikemas dengan bahan yang membuat ikan senang.",
+    image: "img/Pelet Sarang Madu.jpg",
+    variants: [
+      { label: "100 g", price: 18000, stock: 60 },
+      { label: "200 g", price: 30000, stock: 30 },
+      { label: "500 g", price: 70000, stock: 10 }
+    ]
+  },
+  {
+    id: "p26",
+    name: "Pelet Udang Kura-kura Hebat",
+    desc: "Pelet yang cocok untuk kura-kura air.",
+    image: "img/Pelet Udang Kura-kura Hebat.jpeg",
+    variants: [
+      { label: "150 g", price: 20000, stock: 40 },
+      { label: "300 g", price: 38000, stock: 20 },
+      { label: "600 g", price: 80000, stock: 8 }
+    ]
+  },
+  {
+    id: "p27",
+    name: "Pelet Nafsu Makan",
+    desc: "Pelet dengan aroma yang kuat untuk meningkatkan nafsu makan ikan.",
+    image: "img/Pelet Nafsu Makan.jpeg",
+    variants: [
+      { label: "90 g", price: 16000, stock: 75 },
+      { label: "180 g", price: 28000, stock: 40 },
+      { label: "450 g", price: 65000, stock: 15 }
+    ]
+  },
+  {
+    id: "p28",
+    name: "Wafer Bawah Air Harta Karun",
+    desc: "Pelet wafer untuk ikan-ikan yang bersembunyi di dasar akuarium.",
+    image: "img/Wafer Bawah Air Harta Karun.jpg",
+    variants: [
+      { label: "150 g", price: 18000, stock: 50 },
+      { label: "300 g", price: 35000, stock: 25 },
+      { label: "600 g", price: 75000, stock: 10 }
+    ]
+  },
+  {
+    id: "p29",
+    name: "Pelet Badan Berisi",
+    desc: "Makanan yang fokus untuk pertumbuhan badan ikan.",
+    image: "img/Pelet Badan Berisi.jpg",
+    variants: [
+      { label: "100 g", price: 21000, stock: 65 },
+      { label: "200 g", price: 38000, stock: 35 },
+      { label: "500 g", price: 80000, stock: 15 }
+    ]
+  },
+  {
+    id: "p30",
+    name: "Pelet Ikan Perisai Kuat",
+    desc: "Pelet yang membantu meningkatkan daya tahan tubuh ikan.",
+    image: "img/Pelet Ikan Perisai Kuat.jpeg",
+    variants: [
+      { label: "110 g", price: 22000, stock: 55 },
+      { label: "220 g", price: 42000, stock: 30 },
+      { label: "550 g", price: 90000, stock: 12 }
+    ]
+  }
+];
+
+  /* ---------- helpers ---------- */
+  function formatRupiah(n){ return "Rp " + Number(n).toLocaleString("id-ID"); }
+
+  /* ---------- render products ---------- */
+  function renderProducts(){
+    const grid = document.getElementById("productGrid");
+    grid.innerHTML = "";
+
+    PRODUCTS.forEach((p) => {
+      const card = document.createElement("article");
+      card.className = "product-card";
+
+      const title = p.name || "Nama Produk";
+      const desc = p.desc || "Deskripsi singkat produk...";
+      const img = p.image || "img/placeholder.jpg";
+      const variants = Array.isArray(p.variants) && p.variants.length ? p.variants : [{ label:"Satuan", price:0, stock:0 }];
+
+      card.innerHTML = `
+        <img src="${img}" alt="${title}" class="product-img" loading="lazy" />
+        <div class="product-info">
+          <h4>${title}</h4>
+          <div class="product-desc muted">${desc}</div>
+
+          <div class="product-meta">
+            <div class="product-controls">
+              <select class="variant-select">
+                ${variants.map((v,i)=>`<option value="${i}">${v.label || 'varian'} — ${v.price?formatRupiah(v.price):'Rp 0'}</option>`).join("")}
+              </select>
+
+              <div class="qty-controls">
+                <input type="number" class="qty-input" min="1" value="1" />
+                <button class="btn add-cart-btn">Tambah</button>
+              </div>
+            </div>
+
+            <div class="muted stock-info">
+              Stok: <strong class="stock-display">${variants[0].stock || 0}</strong>
+            </div>
+          </div>
+        </div>
+      `;
+
+      grid.appendChild(card);
+
+      // Update stok ketika varian berubah
+      const variantSelect = card.querySelector(".variant-select");
+      const stockDisplay = card.querySelector(".stock-display");
+      
+      variantSelect.addEventListener("change", function() {
+        const selectedIndex = parseInt(this.value);
+        stockDisplay.textContent = variants[selectedIndex].stock || 0;
+      });
+
+      // attach add-to-cart event
+      const btn = card.querySelector(".add-cart-btn");
+      btn.addEventListener("click", () => {
+        const variantIndex = parseInt(card.querySelector(".variant-select").value);
+        const qty = parseInt(card.querySelector(".qty-input").value) || 1;
+        const variant = variants[variantIndex] || {label:"", price:0, stock:0};
+
+        // Validasi stok
+        if (qty > variant.stock) {
+          alert(`Maaf, stok tidak mencukupi. Stok tersisa: ${variant.stock}`);
+          return;
+        }
+
+        const item = {
+          id: p.id + "_" + variantIndex, // ID unik per varian
+          name: title,
+          variant: variant.label || "",
+          price: variant.price || 0,
+          qty,
+          image: img,
+          stock: variant.stock || 0
+        };
+
+        if (typeof addToCart === "function") {
+          addToCart(item, card.querySelector(".product-img"));
+          
+          // Update stok setelah ditambahkan ke keranjang
+          variant.stock -= qty;
+          stockDisplay.textContent = variant.stock;
+        } else {
+          console.warn("addToCart() belum tersedia. Pastikan cart.js dimuat.");
+        }
+
+        window.location.href = "cart.html";
+      });
+    });
+  }
+
+  // sync badge
+  function syncBadges(){
+    const badge = document.querySelector("#cartBadge");
+    const alt = document.querySelector("#cartCount");
+    if(badge && alt) alt.textContent = badge.textContent;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderProducts();
+    setInterval(syncBadges, 500);
+  });
+  </script>
+
+  <script src="cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Keranjang — Astrea Betta Collection</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="dark">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container nav-flex">
+      <div class="brand">
+        <img src="img/Astrea Beta Collection-fotor-2025111115499.png" class="logo" alt="Logo" />
+        <span>Astrea Betta Collection</span>
+      </div>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="produk.html">Produk</a>
+        <a href="cart.html" class="active cart-btn">
+          🛒 <span id="cartBadge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Keranjang Belanja</h2>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="cartItems" class="cart-list"></div>
+
+    <div id="emptyCart" class="empty-box" style="display:none;">
+      🛒 Keranjang masih kosong  
+      <br><br>
+      <a href="produk.html" class="btn btn-primary big">Lihat Produk</a>
+    </div>
+
+    <div id="cartSummary" class="cart-summary" style="display:none;">
+      <h3>Ringkasan Belanja</h3>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <strong id="subtotalTxt">Rp 0</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>Pajak (2%)</span>
+        <strong id="taxTxt">Rp 0</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>Ongkir</span>
+        <strong id="shipTxt">Rp 0</strong>
+      </div>
+
+      <hr>
+
+      <div class="summary-row total">
+        <span>Total</span>
+        <strong id="totalTxt">Rp 0</strong>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="cart-actions">
+
+        <!-- Small buttons -->
+        <div class="action-row">
+          <button id="backupBtn" class="btn btn-outline btn-sm">Backup</button>
+          <button id="restoreBtn" class="btn btn-outline btn-sm">Restore</button>
+          <button id="clearBtn" class="btn btn-danger btn-sm">Hapus Semua</button>
+        </div>
+
+        <!-- Checkout -->
+        <button id="checkoutBtn" class="btn btn-primary" style="width:100%;font-size:17px;margin-top:16px;">
+          Checkout via WhatsApp
+        </button>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © <span id="year"></span> Astrea Betta Collection
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <div id="flyImgContainer" class="fly-img-container"></div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+  <!-- CART SYSTEM -->
+  <script src="cart.js"></script>
+
+</body>
+</html>
